@@ -1,0 +1,26 @@
+# Self-hosted CI runner for mamed/market-intel (disposable container).
+# Policy: ~/.config/agent-policy/ci-runners.md
+name: market-intel-ci-runner
+
+services:
+  ci-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: market-intel-ci-runner:2.338.2
+    container_name: market-intel-ci-runner
+    network_mode: bridge
+    init: true
+    restart: unless-stopped
+    environment:
+      RUNNER_URL: https://github.com/mamed/market-intel
+      RUNNER_NAME: market-intel-ci-runner
+      RUNNER_LABELS: market-intel,linux,x64
+      RUNNER_HOME: /runner
+      ACTIONS_RUNNER_REQUIRE_JAVA: "false"
+    volumes:
+      - market-intel-ci-runner-state:/runner
+
+volumes:
+  market-intel-ci-runner-state:
+    name: market-intel-ci-runner-state
