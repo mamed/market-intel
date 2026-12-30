@@ -36,3 +36,6 @@ data/
 *.csv
 *.parquet
 *.pkl
+
+# Runtime data of the local Qdrant (the state of the store, not a source)
+infrastructure/qdrant_data/
