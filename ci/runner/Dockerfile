@@ -9,8 +9,11 @@ ARG TARGET_ARCH=x64
 ENV RUNNER_HOME=/runner \
     DEBIAN_FRONTEND=noninteractive
 
+# `make` is part of the image because the branch gate of the repository runs
+# `make test` - the very command the local gate runs. Without it the gate
+# step of the CI dies with "make: command not found" (exit 127).
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates curl git gzip jq tar unzip xz-utils \
+        ca-certificates curl git gzip jq make tar unzip xz-utils \
         libicu78 libssl3t64 zlib1g libstdc++6 libgcc-s1 libunwind8 \
     && rm -rf /var/lib/apt/lists/*
 
