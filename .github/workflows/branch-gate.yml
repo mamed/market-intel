@@ -37,10 +37,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      # The gate of the repository is one command: `make test` runs the same
+      # checks locally and here, so the two cannot drift apart.
       - name: Compile tracked Python sources (syntax gate)
-        run: |
-          if ! python -m compileall -q agents scripts; then
-            echo "::error::Syntax error in agents/ or scripts/ - branch gate failed."
-            exit 1
-          fi
-          echo "All Python files under agents/ and scripts/ compiled cleanly."
+        run: make test
